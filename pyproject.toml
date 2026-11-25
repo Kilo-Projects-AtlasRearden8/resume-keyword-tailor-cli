@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resume-keyword-tailor-cli"
+version = "0.1.0"
+description = "Local-first Python CLI that tailors a resume to a job description using a configurable OpenAI-compatible endpoint (default Ollama), with keyword matching and local JSON output."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Asdale Dynamics, LLC"}]
+keywords = ["resume", "tailor", "keyword", "ollama", "llm", "cli", "local-first"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Topic :: Utilities",
+]
+
+[project.scripts]
+resume-tailor = "resume_tailor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["resume_tailor*"]
